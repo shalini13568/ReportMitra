@@ -1,0 +1,2 @@
+te: actual private WAV generated, 22050 Hz, 4.28 seconds
+en: actual private WAV generated, 22050 Hz, 3.16 seconds

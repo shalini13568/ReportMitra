@@ -1,0 +1,36 @@
+Final Round 3 automated regression run — synthetic fixtures and mocks only
+=== tests/test-formats.cjs
+10 layouts read, 5 bad rows rejected, 1 unsupported test ignored
+=== tests/test-logic.cjs
+Browser engine parser, exact decimal comparisons, sample fixture flow and verification tests passed.
+=== tests/test-round3-ocr.cjs
+20 expanded OCR layouts passed, 7 unsafe rows rejected; mixed page conflict and cancellation checks passed.
+=== tests/test-explanations.cjs
+54 verified-language scenarios passed; unverified and invalid-unit entries rejected.
+Hindi upload, verify, understand and card markup smoke checks passed (stub DOM).
+Zoom, timed section markup, consultation notes and reset cancellation/cleanup passed (stub DOM).
+=== tests/test-speech.mjs
+te audio generated 510650 bytes 22050 Hz
+en-us audio generated 209164 bytes 22050 Hz
+hi audio generated 291498 bytes 22050 Hz
+=== tests/test_accounts.py
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Registration, sign-in, sign-out, separate users, password hashes, and private-report speech boundary passed.
+=== tests/test_voice_topics.py
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Guest Hindi/English/Telugu topic voice and arbitrary-text rejection passed (mock provider).
+=== tests/test_privacy_round3.py
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Guest session isolation, expiry, logout deletion, secure cookies, hosted private-voice restriction, no report upload route, and synthetic marker non-persistence passed.
+ALL LISTED AUTOMATED TESTS PASSED
+Live browser, natural Edge/Piper voice, user testing and clinical review not performed.
+=== Final cancellation refinement regression
+20 expanded OCR layouts passed, 7 unsafe rows rejected; mixed page conflict and cancellation checks passed.
+54 verified-language scenarios passed; unverified and invalid-unit entries rejected.
+Hindi upload, verify, understand and card markup smoke checks passed (stub DOM).
+Zoom, timed section markup, consultation notes and reset cancellation/cleanup passed (stub DOM).
+10 layouts read, 5 bad rows rejected, 1 unsupported test ignored
+Browser engine parser, exact decimal comparisons, sample fixture flow and verification tests passed.

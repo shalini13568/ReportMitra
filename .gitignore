@@ -1,0 +1,39 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Private application data
+.reportmitra/
+*.sqlite
+*.sqlite3
+*.db
+.env
+.env.*
+
+# Voice models and generated audio
+voices/
+*.onnx
+*.onnx.json
+*.wav
+*.mp3
+
+# User uploads and generated files
+uploads/
+processed/
+generated/
+
+# Node
+node_modules/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

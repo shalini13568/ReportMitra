@@ -97,7 +97,7 @@ html[lang="te"] .login-hero p{line-height:1.8}
 .sidebar .side-notice p{color:#c9e4e7!important}
 .sidebar .step:disabled{color:#b0cbd0;opacity:.67}
 @media(min-width:1050px){.verify-layout .verify-source{position:sticky;top:96px;align-self:start}.verify-layout .verify-source .source{max-width:min(100%,47vh);margin:0 auto}}
-.audio-dock.compact #privateNeural,.audio-dock.compact #naturalVoice,.audio-dock.compact #offlineVoice{display:none!important}
+.audio-dock.compact #privateNeural,.audio-dock.compact #naturalVoice{display:none!important}
 .audio-dock.compact{width:min(340px,calc(100vw - 40px))}
 
 button,select,summary{min-height:48px;font-size:1rem}input:not([type=checkbox]){min-height:48px;font-size:1.05rem}

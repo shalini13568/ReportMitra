@@ -6,10 +6,10 @@
 - Guest users now have separate anonymous database identities; expiry and logout remove
   orphan guest records. Password and guest request rate limits are separated by client.
 - Reset, sign out and page navigation cancel in-flight extraction, discard report state,
-  clear questions and consultation notes, stop speech, terminate the speech worker and
+  clear questions and consultation notes, stop speech, cancel in-flight speech requests and
   revoke in-use object URLs. JavaScript cannot guarantee forensic erasure of browser memory.
 - Online voice accepts a known test topic only; arbitrary text is rejected even if labelled
-  fictional. No patient result is required by this endpoint. Optional Piper voice sends
+  fictional. No patient result is required by this endpoint. Private Piper voice sends
   text to the app server after explicit consent and is disabled on non-localhost hosts
   by default. Enable only if a documented privacy review permits it.
 - Voice input is limited to fictional samples and may use browser-provider services.

@@ -1,0 +1,1 @@
+Registration, sign-in, sign-out, separate users, password hashes, and private-report speech boundary passed.

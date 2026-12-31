@@ -1,0 +1,2 @@
+te audio generated 510650 bytes 22050 Hz
+en-us audio generated 209164 bytes 22050 Hz

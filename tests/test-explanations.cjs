@@ -1,0 +1,41 @@
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
+const c=vm.createContext({window:{},document:{}});
+for(const f of ["extract.js","i18n.js","medical-knowledge.js"])vm.runInContext(fs.readFileSync("dist/static/"+f,"utf8"),c);
+const run=s=>vm.runInContext(s,c);
+let n=0;
+const unit={hb:"g/dL",rbc:"10^6/uL",wbc:"10^3/uL",plt:"10^3/uL",hct:"%",mcv:"fL"};
+for(const [id,u] of Object.entries(unit))for(const lang of ["en","te","hi"])for(const v of ["1","4","9"]){
+ c.row={id,unit:u,value:v,low:"2",high:"8",verified:true};
+ c.lang=lang;
+ const parts=run("cbcExplanation(row,lang)");
+ assert.equal(parts.length,4);
+ assert(parts.every(p=>p.heading&&p.text));
+ assert(parts[1].text.includes(v+" "+u));
+ assert(parts[1].text.includes("2")&&parts[1].text.includes("8"));
+ if(lang==="hi")assert(/[\u0900-\u097F]/.test(parts[0].text));
+ if(lang==="te")assert(/[\u0C00-\u0C7F]/.test(parts[0].text));
+ n++;
+}
+c.row.verified=false;assert.throws(()=>run("cbcExplanation(row,lang)"));
+c.row.verified=true;c.row.unit="bad";assert.throws(()=>run("cbcExplanation(row,lang)"));
+assert.equal(run('mitraTranslate("hi","Continue as guest","guest")'),"बिना खाता बनाए आगे बढ़ें");
+console.log(n+" verified-language scenarios passed; unverified and invalid-unit entries rejected.");
+// Smoke-test rendered markup with stub DOM (not an actual browser).
+const dummy={addEventListener(){},querySelector(){return dummy;},classList:{add(){},remove(){}},style:{},focus(){},innerHTML:"",value:""};
+c.document={querySelector:()=>dummy,querySelectorAll:()=>[],documentElement:{lang:"en"}};
+c.window={scrollTo(){}};
+vm.runInContext(fs.readFileSync("dist/static/app.js","utf8"),c);
+run(`state.lang="hi"; state.data={pages:[{image:"data:image/png;base64,AA"}],missing:[],duplicates:[]};state.rows=[{id:"hb",name:"Hemoglobin",unit:"g/dL",value:"11.2",low:"12",high:"15",verified:true,page:0,method:"PDF text"}];state.results=state.rows.map(r=>({...r,status:compareCBC(r)}));state.selected="hb";state.page=0;state.maxStep=3;`);
+assert(run("uploadView()").includes("रिपोर्ट चुनें"));
+assert(run("verifyView()").includes("परिणाम जाँचें"));
+assert(run("understandView()").includes("आपका परिणाम"));
+assert(run("cardView()").includes("डॉक्टर के लिए कार्ड"));
+console.log("Hindi upload, verify, understand and card markup smoke checks passed (stub DOM).");
+assert(run("sourcePanel()").includes("zoomIn"));
+assert(run("understandView()").includes('data-medical-section="0"'));
+assert(run("cardView()").includes("consultationNotes"));
+run('state.lang="en";state.step=2;state.maxStep=3;ask("What is my Hb and WBC?");');
+assert(run("state.qa.unresolved"),"unverified requested parameter should be flagged");
+run('state.consultationNotes="synthetic note";activeExtraction={abort(){globalThis.cancelled=true;}};reset(true);');
+assert(run("cancelled && state.data===null && state.rows.length===0 && state.results.length===0 && state.consultationNotes==='' && activeExtraction===null"));
+console.log("Zoom, timed section markup, consultation notes and reset cancellation/cleanup passed (stub DOM).");

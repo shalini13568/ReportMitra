@@ -1,0 +1,28 @@
+ReportMitra AI V4.2 — Gentle Female Voice Only
+
+Windows, VS Code terminal, in the extracted ReportMitra_AI folder:
+  .\START_REPORTMITRA.bat
+
+The launcher automatically installs missing private neural models and verifies
+synthesis during the first setup. Internet is required for the initial download
+(roughly 200 MB of models, plus Python packages). Do not stop setup mid-download.
+Then use Guest, open a sample CBC, verify values, and Listen to explanation.
+
+English: Amy; Telugu: Padmavathi; Hindi: Priyamvada.
+Full report narration and spoken Q&A use the local female neural engine after
+consent. The robotic eSpeak and browser speech fallback have been removed.
+Online female speech is still restricted to general test definitions only.
+If setup fails, inspect the terminal, retry .\SETUP_PRIVATE_VOICES.bat, then
+launch using .\.venv\Scripts\python.exe launch.py. Refresh the browser (Ctrl+F5).
+Do not switch to the global Python interpreter after setup.
+
+Regression checks executed in this workspace:
+- Node parser, real layouts, OCR logic, medical explanations and UI smoke tests.
+- Mock neural voice selection in all 3 languages, unavailable-model handling,
+  consent request and online topic-only request.
+- Synthetic WAV joining and section timing.
+- Account, guest isolation, private voice route, and privacy boundary API tests.
+The actual neural models and Windows batch execution were not available here;
+model downloads, real audio synthesis and listening quality must be verified
+on the user's Windows computer. Hosted full-result voice remains disabled by
+default for privacy. This is a new full ZIP, not a patch overlay.

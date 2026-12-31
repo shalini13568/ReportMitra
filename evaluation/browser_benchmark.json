@@ -1,0 +1,17 @@
+{
+  "fixture_field_checks": {
+    "live_pdf": {
+      "correct": 24,
+      "total": 24
+    },
+    "live_clean_scan": {
+      "correct": 24,
+      "total": 24
+    },
+    "live_challenge_scan": {
+      "correct": 17,
+      "total": 24
+    }
+  },
+  "note": "Actual browser PDF.js/Tesseract.js checks of three synthetic fixture files, not real patient population performance."
+}

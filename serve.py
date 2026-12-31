@@ -1,8 +1,11 @@
 """Local speech API and browser app host for the fictional-data hackathon demo."""
 import asyncio
+import base64
+import time
+from collections import deque
 import os
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import Response, JSONResponse
@@ -39,6 +42,25 @@ def private_speech_allowed(request: Request):
 
 
 _voice_slots = asyncio.Semaphore(3)
+_full_voice_attempts = {}
+
+def throttle_full_voice(request: Request):
+    now = time.monotonic()
+    for key, entries in list(_full_voice_attempts.items()):
+        while entries and entries[0] < now - 60:
+            entries.popleft()
+        if not entries:
+            del _full_voice_attempts[key]
+    key = request.client.host if request.client else "unknown"
+    if key not in _full_voice_attempts and len(_full_voice_attempts) >= 1000:
+        raise HTTPException(429, "Speech service busy. Try again shortly.")
+    entries = _full_voice_attempts.setdefault(key, deque())
+    if len(entries) >= 8:
+        raise HTTPException(429, "Please wait before requesting more audio.")
+    entries.append(now)
+
+def full_online_allowed():
+    return os.environ.get("REPORTMITRA_ALLOW_ONLINE_FULL_VOICE") == "1"
 
 @app.exception_handler(RequestValidationError)
 async def invalid_request(request: Request, exc: RequestValidationError):
@@ -79,7 +101,7 @@ class VoiceRequest(BaseModel):
 async def capabilities(request: Request):
     require_user(request)
     allowed = private_speech_allowed(request)
-    return {"neural": edge_tts is not None, "private_allowed": allowed, "private_neural": private_voice.capabilities() if allowed else {lang: False for lang in private_voice.MODELS}}
+    return {"neural": edge_tts is not None, "online_full": edge_tts is not None and full_online_allowed(), "private_allowed": allowed, "private_neural": private_voice.capabilities() if allowed else {lang: False for lang in private_voice.MODELS}}
 
 
 async def generate_audio(text: str, lang: str) -> bytes:
@@ -114,6 +136,46 @@ async def voice(data: VoiceRequest, request: Request):
         # Do not echo or log submitted explanation text.
         raise HTTPException(503, "Online speech is temporarily unavailable.") from None
     return Response(audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
+
+
+class FullOnlineVoiceRequest(BaseModel):
+    segments: list[Annotated[str, Field(min_length=1, max_length=2000)]] = Field(min_length=1, max_length=8)
+    lang: Literal["te", "en", "hi"]
+    consent: Literal[True]
+    deidentified: Literal[True]
+
+
+@app.post("/api/voice/online-full")
+async def online_full_voice(data: FullOnlineVoiceRequest, request: Request):
+    """Explicitly enabled online narration; never silently forwards report text."""
+    same_origin(request)
+    require_user(request)
+    if not full_online_allowed():
+        raise HTTPException(403, "Online full narration is disabled.")
+    if edge_tts is None:
+        raise HTTPException(503, "Online speech is unavailable.")
+    if sum(map(len, data.segments)) > 4000 or any(not s.strip() for s in data.segments):
+        raise HTTPException(400, "Invalid speech text.")
+    throttle_full_voice(request)
+
+    async def generate_segment(text):
+        async with _voice_slots:
+            return await generate_audio(text, data.lang)
+
+    tasks = [asyncio.create_task(generate_segment(text)) for text in data.segments]
+    try:
+        clips = await asyncio.wait_for(asyncio.gather(*tasks), timeout=55)
+        if sum(map(len, clips)) > 8 * 1024 * 1024:
+            raise ValueError("Audio too large")
+        return JSONResponse({"clips": [base64.b64encode(c).decode("ascii") for c in clips]},
+                            headers={"Cache-Control": "no-store"})
+    except Exception:
+        raise HTTPException(503, "Online speech is temporarily unavailable.") from None
+    finally:
+        for task in tasks:
+            if not task.done():
+                task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
 
 
 class PrivateVoiceRequest(BaseModel):

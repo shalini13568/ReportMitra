@@ -16,7 +16,7 @@ a Doctor Visit Card.
 Full-result narration and spoken Q&A use local female neural models: Telugu
 Padmavathi, English Amy and Hindi Priyamvada, with gentle speed, explicit consent
 and section timing for explanations. Robotic speech is removed. The separate online
-female voice reads server-defined general topics only. Missing models produce setup
+female voice reads server-defined general topics by default. An optional full online mode sends the explanation (including verified values) to the external voice service after explicit consent; use only fictional or de-identified reports. Missing models produce setup
 guidance, not a robotic fallback. Models are not bundled. Natural pronunciation and
 live service availability require testing.
 
@@ -27,6 +27,9 @@ Set REPORTMITRA_HOSTS to the actual public hostname (no scheme or path).
 Configure trusted proxy headers according to the hosting platform. Accounts are
 ephemeral unless a persistent SQLite path is configured. No hosted private speech
 is enabled by default. Do not automatically enable REPORTMITRA_ALLOW_HOSTED_PRIVATE_VOICE.
+Set REPORTMITRA_ALLOW_ONLINE_FULL_VOICE=1 to offer full online narration. The hosted
+service does not need Piper models for online speech. The external service may be
+unavailable or slow; its handling of submitted text is not controlled by ReportMitra.
 
 ## Final-round enhancements
 - Short four-section explanations in three languages; 54 deterministic scenarios.

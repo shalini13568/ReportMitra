@@ -11,7 +11,7 @@ flowchart TD
   G --> H[Local question answering + report summary]
   L --> I[Browser audio playback + section timing]
   G --> J[Doctor Visit Card and local export]
-  G -. consent; general topic only .-> K[Online neural voice]
+  G -. consent; general topic or opt-in de-identified explanation .-> K[Online neural voice]
   G -. explicit consent, localhost by default .-> L[Gentle female Piper voice]
   S -. session authorization .-> K
   S -. session authorization .-> L

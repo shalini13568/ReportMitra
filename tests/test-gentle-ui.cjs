@@ -38,6 +38,20 @@ vm.createContext(context);vm.runInContext(source,context);
  await context.window.mitraSpeak("synthetic answer","en");
  assert.equal(nodes.get("#naturalVoice").hidden,true);
  assert.match(nodes.get("#audioStatus").textContent,/local app/);
+ capabilities={private_allowed:true,private_neural:{en:true,te:true,hi:true},neural:true,online_full:true};
+ for(const lang of ["en","te","hi"]){
+  calls.length=0;
+  context.window.confirm=()=>false;
+  await context.window.mitraSpeak("synthetic full result",lang,{topic:"hb",segments:["synthetic full result","next step"]});
+  assert.equal(calls.length,1);
+  assert.equal(nodes.get("#onlineFull").hidden,false);
+  context.window.confirm=()=>true;
+  await nodes.get("#onlineFull").onclick();
+  assert.equal(calls.length,2);
+  assert.equal(calls[1][0],"/api/voice/online-full");
+  assert.deepEqual(JSON.parse(calls[1][1].body),{segments:["synthetic full result","next step"],lang,consent:true,deidentified:true});
+  assert.equal(nodes.get("#onlineFull").disabled,false);
+ }
  context.window.mitraStop();
  console.log("Gentle-only UI: all 3 languages, unavailable models, consent payload, hosted restriction and no robotic fallback passed.");
 })().catch(e=>{console.error(e);process.exitCode=1;});

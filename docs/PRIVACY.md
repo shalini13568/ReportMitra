@@ -9,7 +9,10 @@
   clear questions and consultation notes, stop speech, cancel in-flight speech requests and
   revoke in-use object URLs. JavaScript cannot guarantee forensic erasure of browser memory.
 - Online voice accepts a known test topic only; arbitrary text is rejected even if labelled
-  fictional. No patient result is required by this endpoint. Private Piper voice sends
+  fictional. No patient result is required by this endpoint. The separate opt-in full online
+  endpoint, disabled by default, sends explanation text including verified values to an
+  external speech service; consent and de-identification confirmation are required. The
+  app cannot verify de-identification or control provider retention. Private Piper voice sends
   text to the app server after explicit consent and is disabled on non-localhost hosts
   by default. Enable only if a documented privacy review permits it.
 - Voice input is limited to fictional samples and may use browser-provider services.
@@ -24,7 +27,8 @@ stub-DOM state cleanup. They do not constitute a security audit or forensic dele
 
 ## Manual deployment checks, still required
 1. Use a fictional file with a unique marker. Inspect DevTools Network; OCR and comparison
-   must not upload file content or marker values; online voice carries only general topics.
+   must not upload file content or marker values; definition-only voice carries only general topics. Full online mode sends
+   the spoken explanation only after consent; test with fictional data.
 2. Reset during OCR and speech, switch language, sign out and re-enter as guest in two
    separate browser contexts. Old data and speech must not reappear.
 3. Inspect localStorage, sessionStorage, IndexedDB, server logs and deployment disk for

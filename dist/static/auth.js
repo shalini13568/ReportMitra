@@ -17,7 +17,7 @@
    passwordHint:["Use at least 8 characters. Email verification is not required.","కనీసం 8 అక్షరాలు ఉపయోగించండి. ఇమెయిల్ ధృవీకరణ అవసరం లేదు."],
    accountPrompt:value?["Already have an account?","ఇప్పటికే ఖాతా ఉందా?"]:["New to ReportMitra?","రిపోర్ట్ మిత్రకు కొత్తవారా?"],
    accountToggle:value?["Sign in","సైన్ ఇన్"]:["Create an account","ఖాతా సృష్టించండి"],
-   privacyTitle:["Your report stays on your device","మీ రిపోర్ట్ మీ పరికరంలోనే ఉంటుంది"],
+   privacyTitle:["Your report file stays on your device","మీ రిపోర్ట్ ఫైల్ మీ పరికరంలోనే ఉంటుంది"],
    privacyDesc:["Use your own de-identified CBC reports or try our samples. No reports are saved to your account.","వ్యక్తిగత గుర్తింపు వివరాలు తొలగించిన CBC రిపోర్ట్ లేదా నమూనా ఉపయోగించండి. రిపోర్ట్‌లు ఖాతాలో సేవ్ కావు."],
    accountNotice:["Local accounts only. No email verification or password recovery. Do not reuse an important password.","స్థానిక ఖాతాలు మాత్రమే. ఇమెయిల్ ధృవీకరణ, పాస్‌వర్డ్ పునరుద్ధరణ లేవు. ముఖ్యమైన పాస్‌వర్డ్‌ను తిరిగి ఉపయోగించవద్దు."],
    guestButton:["Continue as guest","ఖాతా లేకుండా కొనసాగండి"],
